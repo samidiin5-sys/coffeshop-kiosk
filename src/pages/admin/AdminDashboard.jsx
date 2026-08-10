@@ -32,9 +32,9 @@ export default function AdminDashboard() {
             const productResult = await productResponse.json();
             const categoryResult = await categoryResponse.json();
 
-            setOrders(orderResult.data || []);
-            setProducts(productResult.data || []);
-            setCategories(categoryResult.data || []);
+            setOrders(Array.isArray(orderResult.data) ? orderResult.data : Array.isArray(orderResult) ? orderResult : []);
+            setProducts(Array.isArray(productResult.data) ? productResult.data : Array.isArray(productResult) ? productResult : []);
+            setCategories(Array.isArray(categoryResult.data) ? categoryResult.data : Array.isArray(categoryResult) ? categoryResult : []);
 
             setLoading(false);
         } catch (error) {

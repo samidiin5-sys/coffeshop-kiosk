@@ -24,7 +24,13 @@ export default function AdminCategoryPage() {
             const response = await fetch(`${API_URL}/categories`);
             const result = await response.json();
 
-            setCategories(result.data || []);
+            if (Array.isArray(result.data)) {
+                setCategories(result.data);
+            } else if (Array.isArray(result)) {
+                setCategories(result);
+            } else {
+                setCategories([]);
+            }
             setLoading(false);
         } catch (error) {
             console.error(error.message);

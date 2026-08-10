@@ -20,9 +20,16 @@ export default function Home() {
 
             console.log("CATEGORIES:", result);
 
-            setCategories(result.data || []);
+            if (Array.isArray(result.data)) {
+                setCategories(result.data);
+            } else if (Array.isArray(result)) {
+                setCategories(result);
+            } else {
+                setCategories([]);
+            }
         } catch (error) {
             console.error(error.message);
+            setCategories([]);
         }
     }
 
@@ -91,7 +98,7 @@ export default function Home() {
                                 All Menu
                             </button>
 
-                            {categories.map((category) => (
+                            {Array.isArray(categories) && categories.map((category) => (
                                 <button
                                     key={category.id}
                                     onClick={() => setSelectedCategory(String(category.id))}
