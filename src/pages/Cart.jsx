@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_URL } from "../config";
 import { FaArrowLeft, FaMinus, FaPlus, FaTrash } from "react-icons/fa";
 
 export default function Cart() {
@@ -96,7 +97,7 @@ export default function Cart() {
                                     className="flex items-center gap-4 rounded-3xl bg-white p-4 shadow-sm"
                                 >
                                     <img
-                                        src={`http://localhost:4000/uploads/${item.image}`}
+                                        src={`${API_URL}/uploads/${item.image}`}
                                         alt={item.name}
                                         className="h-24 w-24 rounded-2xl object-cover"
                                     />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import * as XLSX from "xlsx";
+import { API_URL } from "../../config";
 
 import Swal from "sweetalert2";
 import {
@@ -21,7 +22,7 @@ export default function AdminOrderPage() {
         try {
             setLoading(true);
 
-            const response = await fetch("http://localhost:4000/orders", {
+            const response = await fetch(`${API_URL}/orders`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -96,7 +97,7 @@ export default function AdminOrderPage() {
         if (!resultConfirm.isConfirmed) return;
 
         try {
-            const response = await fetch(`http://localhost:4000/orders/${id}`, {
+            const response = await fetch(`${API_URL}/orders/${id}`, {
                 method: "DELETE",
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -305,7 +306,7 @@ export default function AdminOrderPage() {
                                                             >
                                                                 {item.Product?.image && (
                                                                     <img
-                                                                        src={`http://localhost:4000/uploads/${item.Product.image}`}
+                                                                        src={`${API_URL}/uploads/${item.Product.image}`}
                                                                         alt={item.Product?.name}
                                                                         className="h-14 w-14 rounded-lg object-cover"
                                                                     />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../../config";
 import {
     FaBox,
     FaClipboardList,
@@ -18,14 +19,14 @@ export default function AdminDashboard() {
         try {
             setLoading(true);
 
-            const orderResponse = await fetch("http://localhost:4000/orders", {
+            const orderResponse = await fetch(`${API_URL}/orders`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
             });
 
-            const productResponse = await fetch("http://localhost:4000/product");
-            const categoryResponse = await fetch("http://localhost:4000/categories");
+            const productResponse = await fetch(`${API_URL}/product`);
+            const categoryResponse = await fetch(`${API_URL}/categories`);
 
             const orderResult = await orderResponse.json();
             const productResult = await productResponse.json();

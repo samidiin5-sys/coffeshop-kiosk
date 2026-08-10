@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
 import {
     FaArrowLeft,
     FaCheck,
@@ -44,7 +45,7 @@ export default function Checkout() {
             const formData = new FormData();
             formData.append("items", JSON.stringify(items));
 
-            const response = await fetch("http://localhost:4000/orders", {
+            const response = await fetch(`${API_URL}/orders`, {
                 method: "POST",
                 body: formData,
             });
@@ -143,7 +144,7 @@ export default function Checkout() {
                                             className="flex items-center gap-4 rounded-2xl bg-[#faf7f2] p-4"
                                         >
                                             <img
-                                                src={`http://localhost:4000/uploads/${item.image}`}
+                                                src={`${API_URL}/uploads/${item.image}`}
                                                 alt={item.name}
                                                 className="h-20 w-20 rounded-2xl object-cover"
                                             />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 import {
     FaChevronDown,
     FaChevronUp,
@@ -26,7 +27,7 @@ export default function KasirOrderPage() {
         try {
             setLoading(true);
 
-            const response = await fetch("http://localhost:4000/orders", {
+            const response = await fetch(`${API_URL}/orders`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -60,7 +61,7 @@ export default function KasirOrderPage() {
             formData.append("status", status);
 
             const response = await fetch(
-                `http://localhost:4000/orders/${orderId}/status`,
+                `${API_URL}/orders/${orderId}/status`,
                 {
                     method: "PUT",
                     headers: {
@@ -336,7 +337,7 @@ export default function KasirOrderPage() {
                                                                 >
                                                                     {item.Product?.image && (
                                                                         <img
-                                                                            src={`http://localhost:4000/uploads/${item.Product.image}`}
+                                                                            src={`${API_URL}/uploads/${item.Product.image}`}
                                                                             alt={item.Product?.name}
                                                                             className="h-14 w-14 rounded-lg object-cover"
                                                                         />

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaCheck, FaPlus } from "react-icons/fa";
+import { API_URL } from "../config";
 
 export default function ProductCard({ product }) {
     const [showAlert, setShowAlert] = useState(false);
@@ -65,7 +66,7 @@ export default function ProductCard({ product }) {
             <div className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(0,0,0,0.14)]">
                 <div className="relative p-4 pb-0">
                     <img
-                        src={`http://localhost:4000/uploads/${product.image}`}
+                        src={`${API_URL}/uploads/${product.image}`}
                         alt={product.name}
                         className="h-52 w-full rounded-2xl object-cover transition duration-500 group-hover:scale-[1.03]"
                     />

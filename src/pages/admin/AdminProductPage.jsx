@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
+import { API_URL } from "../../config";
 import {
     FaPlus,
     FaSyncAlt,
@@ -28,7 +29,7 @@ export default function AdminProductPage() {
         try {
             setLoading(true);
 
-            const response = await fetch("http://localhost:4000/product");
+            const response = await fetch(`${API_URL}/product`);
             const result = await response.json();
 
             setProducts(result.data || []);
@@ -42,7 +43,7 @@ export default function AdminProductPage() {
 
     async function getCategories() {
         try {
-            const response = await fetch("http://localhost:4000/categories");
+            const response = await fetch(`${API_URL}/categories`);
             const result = await response.json();
 
             setCategories(result.data || []);
@@ -104,7 +105,7 @@ export default function AdminProductPage() {
             formData.append("description", form.description);
             formData.append("image", form.image);
 
-            const response = await fetch("http://localhost:4000/product", {
+            const response = await fetch(`${API_URL}/product`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -161,7 +162,7 @@ export default function AdminProductPage() {
         if (!confirmDelete.isConfirmed) return;
 
         try {
-            const response = await fetch(`http://localhost:4000/product/${id}`, {
+            const response = await fetch(`${API_URL}/product/${id}`, {
                 method: "DELETE",
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -401,7 +402,7 @@ export default function AdminProductPage() {
                                         <td className="px-5 py-4">
                                             <div className="flex items-center gap-4">
                                                 <img
-                                                    src={`http://localhost:4000/uploads/${product.image}`}
+                                                    src={`${API_URL}/uploads/${product.image}`}
                                                     alt={product.name}
                                                     className="h-16 w-16 rounded-xl object-cover"
                                                 />

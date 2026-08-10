@@ -3,6 +3,7 @@ import { Spinner } from "flowbite-react";
 
 import BannerCarousel from "../components/BannerCarousel";
 import ProductCard from "../components/ProductCard";
+import { API_URL } from "../config";
 
 export default function Home() {
     const [categories, setCategories] = useState([]);
@@ -14,7 +15,7 @@ export default function Home() {
 
     async function getCategories() {
         try {
-            const response = await fetch("http://localhost:4000/categories");
+            const response = await fetch(`${API_URL}/categories`);
             const result = await response.json();
 
             console.log("CATEGORIES:", result);
@@ -27,7 +28,7 @@ export default function Home() {
 
     async function getProducts() {
         try {
-            const response = await fetch("http://localhost:4000/product");
+            const response = await fetch(`${API_URL}/product`);
             const result = await response.json();
 
             console.log("PRODUCTS:", result);

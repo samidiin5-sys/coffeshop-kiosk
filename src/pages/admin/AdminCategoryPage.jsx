@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
+import { API_URL } from "../../config";
 import {
     FaLayerGroup,
     FaPlus,
@@ -20,7 +21,7 @@ export default function AdminCategoryPage() {
         try {
             setLoading(true);
 
-            const response = await fetch("http://localhost:4000/categories");
+            const response = await fetch(`${API_URL}/categories`);
             const result = await response.json();
 
             setCategories(result.data || []);
@@ -52,7 +53,7 @@ export default function AdminCategoryPage() {
             const formData = new FormData();
             formData.append("name", name);
 
-            const response = await fetch("http://localhost:4000/categories", {
+            const response = await fetch(`${API_URL}/categories`, {
                 method: "POST",
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -110,7 +111,7 @@ export default function AdminCategoryPage() {
 
         try {
             const response = await fetch(
-                `http://localhost:4000/categories/${id}`,
+                `${API_URL}/categories/${id}`,
                 {
                     method: "DELETE",
                     headers: {
